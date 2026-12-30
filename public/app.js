@@ -1537,6 +1537,9 @@
     announcementHadith = announcement.randomHadith();
     renderAnnouncementText();
   });
+  $("#announcement-share-btn").addEventListener("click", () => {
+    window.open(window.JumatReminderMessage.whatsappShareLink($("#announcement-text").value), "_blank", "noopener");
+  });
   $("#announcement-copy-btn").addEventListener("click", async () => {
     const text = $("#announcement-text").value;
     try {

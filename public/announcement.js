@@ -165,8 +165,27 @@ ${hadith.arabic}`;
     return lines.join("\n");
   }
 
+  // The month's schedule as posted in the group. `month` is "January 2027";
+  // fridays carry the names, gatherings the Ramadan evenings.
+  function buildMonthText(month, fridays, gatherings) {
+    const day = (iso) => formatDateAnnouncement(iso).replace(/ \d{4}$/, "");
+    const where = (v) => String(v || "").trim() || "place to be announced";
+    const lines = [`Jumat prayer, ${month}`, `Time: ${reminder.PRAYER_TIME}`];
+    for (const f of fridays) lines.push(`${day(f.date)}: khatib ${khatibLine(f)}, imam ${f.imam_name || "TBA"}, ${where(f.venue)}`);
+    if (!fridays.length) lines.push("no Friday on the schedule yet");
+    if ((gatherings || []).length) {
+      lines.push("", "Ramadan evenings:");
+      for (const g of gatherings) {
+        const talk = g.kultum ? `, kultum ${g.speaker || "TBA"}` : "";
+        lines.push(`${day(g.date)}: Isha + Tarawih ${g.start_time}, ${where(g.place)}${talk}`);
+      }
+    }
+    return lines.join("\n");
+  }
+
   return {
     HADITHS,
+    buildMonthText,
     buildGatheringText,
     randomHadith,
     hadithForDate,

@@ -47,6 +47,7 @@ export const ROUTE_NOTES = {
   "/api/alerts": "The list of can't-make-it alerts waiting for the admin.",
   "/api/alerts/:id": "The admin marks one alert as seen (Got it).",
   "/api/availability": "Who can or cannot come on which Friday. Anyone can mark their own.",
+  "/api/share": "The Send it on WhatsApp link in the admin's reminders: opens WhatsApp with the announcement or month schedule filled in.",
   "/api/calendar/add": "The Add to Google Calendar link in reminders: sends the person to Google with a ready-made event.",
   "/api/calendar/info": "Tells the home page whether the shared Google Calendar is connected, to show its buttons.",
   "/api/calendar/jumat.ics": "The calendar feed for Apple, Outlook or Google (From URL).",

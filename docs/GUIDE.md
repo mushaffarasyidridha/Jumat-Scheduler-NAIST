@@ -113,7 +113,7 @@ flowchart TD
 | Admin | Planner | Pick primary khatib, secondary khatib and imam for every coming Friday, with availability and turns shown. The secondary (standby, usually next week's khatib) gets no automatic reminder or invitation. | ✅ live |
 | Admin | Guest speaker | Type a name such as Prof. Arai under any slot for someone who is not in the roster. They show in the calendar, announcement and Google event; no reminders can be sent to them, so the admin to-do lists them to message by hand. | ✅ live |
 | Admin | Copy reminder and WhatsApp buttons | For people the robot cannot reach: copy the text or open WhatsApp with it typed. | ✅ live |
-| Admin | Announcement for the groups | Generate and copy the weekly announcement to post in the WhatsApp and Facebook groups. | ✅ live |
+| Admin | Announcement for the groups | Generate the weekly announcement, then Share to WhatsApp (you pick the group) or copy it for Facebook. The admin's day-before and 1st-of-month reminders carry a link that opens WhatsApp with the announcement or month schedule filled in. | ✅ live |
 | Admin | Admin to-do messages | A week before (only if something needs doing) and the day before: who to message by hand, empty slots, post the announcement. | ✅ live |
 | Admin | Can't-make-it alerts | A red box and badge in the planner, and an email, when a scheduled person cannot come. | ✅ live |
 | Admin | Invitation test mode | In the planner: invite only one address (your own) until you turn it off, to try the Google invitations before anyone else gets one. | ✅ live |
@@ -141,7 +141,7 @@ flowchart TD
   A["Open the website<br/>no password needed"] --> B["See the schedule<br/>a calendar of Fridays with khatib, imam and venue"]
   B --> C{"What do you want to do?"}
 
-  C --> D["Tap a Friday to see its details<br/>read khatib, imam and venue<br/>or generate the announcement and copy it to share"]
+  C --> D["Tap a Friday to see its details<br/>read khatib, imam and venue<br/>or generate the announcement,<br/>then copy it or Share to WhatsApp"]
   C --> E["Put the schedule in your own calendar<br/>Google Calendar: Add the Jumat calendar<br/>Apple or Outlook: use the calendar feed link"]
   C --> N["Cannot find your name?<br/>press My name isn't listed, type your name and details<br/>the admin is told and adds you, then pick your name under You are"]
   C --> F["Say when you can or cannot come"]
@@ -205,7 +205,7 @@ flowchart TD
   H -->|"yes"| I["Nothing more to do"]
   H -->|"no"| J["Press Copy reminder or WhatsApp<br/>and send it yourself"]
   G --> K["You also get your own to-do message<br/>if you are marked as admin:<br/>who to message by hand, empty slots"]
-  K --> L["The day before:<br/>open the Friday, press Generate announcement<br/>and post it in the WhatsApp and Facebook groups"]
+  K --> L["The day before:<br/>open the Friday, press Generate announcement<br/>Share to WhatsApp (or copy for Facebook),<br/>or use the link in your reminder"]
   I --> M["Friday 12:35 - Jumat prayer"]
   J --> M
   L --> M
@@ -344,9 +344,9 @@ flowchart TD
   end
 
   subgraph t2["⏰ Twice a day - 08:23 and 14:23 Japan time"]
-    R1["First: people past their expected leaving date<br/>are moved to No longer at NAIST<br/>Who is scheduled in the next 7 days?"] --> R2["Reminders 7 days before and 1 day before<br/>by email and LINE, each sent only once<br/>a reminder for today is dropped after 11:00<br/>Ramadan: the kultum speaker 3, 2, 1 day before and the day"]
-    R2 --> R3["The admin to-do messages"]
-    R3 --> RM["On the 1st of the month:<br/>the whole month's schedule<br/>to the admins and everyone<br/>scheduled that month"]
+    R1["First: the job keeps itself switched on,<br/>then people past their expected leaving date<br/>are moved to No longer at NAIST<br/>Who is scheduled in the next 7 days?"] --> R2["Reminders 7 days before and 1 day before<br/>by email and LINE, each sent only once<br/>a reminder for today is dropped after 11:00<br/>Ramadan: the kultum speaker 3, 2, 1 day before and the day"]
+    R2 --> R3["The admin to-do messages<br/>with a Send it on WhatsApp link"]
+    R3 --> RM["On the 1st of the month:<br/>the whole month's schedule<br/>to the admins and everyone<br/>scheduled that month<br/>admins get a WhatsApp link"]
     RM --> R4["Alert emails that were not sent yet"]
     R4 --> R5["Google Calendar safety re-sync<br/>Fridays and Ramadan evenings"]
     R5 --> R5b["TOA app: the rooms its key administers are listed for the Places card<br/>Ramadan evenings are added, changed or removed in the linked rooms<br/>book-only rooms get a booking for every Friday prayer and evening<br/>once the TOA key is set up"]
@@ -407,6 +407,7 @@ flowchart TD
 | `/api/ramadan/generate` | The admin makes the Ramadan days from the dates and the weekly pattern. | POST: access code |
 | `/api/reminders/status` | What the planner shows about the reminder job, the admin and Google Calendar. | GET: access code |
 | `/api/reminders/unsubscribe` | The stop-these-reminders link at the bottom of every email. | GET: private link; POST: private link |
+| `/api/share` | The Send it on WhatsApp link in the admin's reminders: opens WhatsApp with the announcement or month schedule filled in. | GET: public |
 | `/api/toa-rooms` | The admin reads the TOA app rooms the TOA key administers, to pick one by name on the Places card. | GET: access code |
 
 #### Database tables

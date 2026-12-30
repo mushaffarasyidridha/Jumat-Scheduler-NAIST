@@ -179,7 +179,7 @@ export function dueAdminTodos({ today, fridays, people, sentKeys }) {
   return due;
 }
 
-function adminTodoBlocks({ kind, checklist }) {
+function adminTodoBlocks({ kind, checklist, shareUrl }) {
   const blocks = [];
   if (checklist.byHand.length) {
     blocks.push(
@@ -192,7 +192,7 @@ function adminTodoBlocks({ kind, checklist }) {
     blocks.push("Nobody needs a reminder by hand: everyone assigned is reached by email or LINE.");
   }
   if (kind === "admin-1d") {
-    blocks.push("Post the announcement in the WhatsApp group and the Facebook group.");
+    blocks.push(`Post the announcement in the WhatsApp group and the Facebook group.\n   Send it on WhatsApp (pick the group): ${shareUrl}`);
   }
   return blocks;
 }
@@ -201,7 +201,7 @@ const ADMIN_HOWTO =
   "In the Admin planner: the Copy reminder / WhatsApp buttons are under each assigned person; for the announcement, open the Friday on the calendar and press Generate announcement.";
 
 export function buildAdminChatText({ friday, person, kind, days, checklist, siteUrl = FALLBACK_SITE_URL }) {
-  const blocks = adminTodoBlocks({ kind, checklist });
+  const blocks = adminTodoBlocks({ kind, checklist, shareUrl: `${siteUrl}/api/share?friday=${friday.id}` });
   return [
     "🗂 Jumat admin to-do",
     `Assalamu'alaikum ${person.name}, for ${formatDateLong(friday.date)} (${whenPhrase(days)}):`,
@@ -213,7 +213,7 @@ export function buildAdminChatText({ friday, person, kind, days, checklist, site
 
 export function buildAdminEmail({ friday, person, kind, days, checklist, siteUrl }) {
   const unsubscribeUrl = `${siteUrl}/api/reminders/unsubscribe?t=${person.reminder_token}`;
-  const blocks = adminTodoBlocks({ kind, checklist });
+  const blocks = adminTodoBlocks({ kind, checklist, shareUrl: `${siteUrl}/api/share?friday=${friday.id}` });
   const text = [
     `Assalamu'alaikum ${person.name},`,
     "",
@@ -429,12 +429,14 @@ function gatheringLine(g) {
   return `${formatDateWithWeekday(g.date)}: Isha + Tarawih ${g.start_time}, ${(g.place || "").trim() || "place to be announced"}${talk}`;
 }
 
-function monthBlocks({ month, fridays, gatherings, mine, open, person }) {
+function monthBlocks({ month, fridays, gatherings, mine, open, person, siteUrl }) {
   const blocks = [];
   blocks.push([`Jumat prayer, ${month} (${PRAYER_TIME}):`, ...(fridays.length ? fridays.map((f) => `  ${fridayLine(f)}`) : ["  no Friday on the schedule yet"])].join("\n"));
   if (gatherings.length) blocks.push(["Ramadan evenings:", ...gatherings.map((g) => `  ${gatheringLine(g)}`)].join("\n"));
   if (mine.length) blocks.push(["You are scheduled on:", ...mine.map((m) => `  ${formatDateShort(m.date)} (${m.roles.join(" + ")})`)].join("\n"));
   if (person.is_admin && open.length) blocks.push(`Admin: still open (khatib or imam): ${open.join(", ")}`);
+  const first = (fridays[0] || gatherings[0])?.date;
+  if (person.is_admin && first) blocks.push(`Admin: send this schedule on WhatsApp (pick the group): ${siteUrl}/api/share?month=${first.slice(0, 7)}`);
   return blocks;
 }
 
@@ -445,7 +447,7 @@ export function buildMonthEmail({ month, fridays, gatherings, mine, open, person
     "",
     `The first of the month: here is the whole schedule for ${month}.`,
     "",
-    ...monthBlocks({ month, fridays, gatherings, mine, open, person }).flatMap((b) => [b, ""]),
+    ...monthBlocks({ month, fridays, gatherings, mine, open, person, siteUrl }).flatMap((b) => [b, ""]),
     `Changes and the latest version: ${siteUrl}`,
     "",
     "JazakAllahu khairan.",
@@ -458,5 +460,5 @@ export function buildMonthEmail({ month, fridays, gatherings, mine, open, person
 }
 
 export function buildMonthLineText({ month, fridays, gatherings, mine, open, person, siteUrl = FALLBACK_SITE_URL }) {
-  return [`📅 Jumat schedule, ${month}`, `Assalamu'alaikum ${person.name}:`, ...monthBlocks({ month, fridays, gatherings, mine, open, person }), siteUrl].join("\n\n");
+  return [`📅 Jumat schedule, ${month}`, `Assalamu'alaikum ${person.name}:`, ...monthBlocks({ month, fridays, gatherings, mine, open, person, siteUrl }), siteUrl].join("\n\n");
 }
