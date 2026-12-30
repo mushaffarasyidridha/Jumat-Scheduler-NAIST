@@ -60,6 +60,7 @@ concurrency:
 
 permissions:
   contents: read
+  actions: write # only for the keep-alive step below
 
 jobs:
   remind:
@@ -72,6 +73,15 @@ jobs:
           # branch. Always run the code from main, so work in progress on
           # another branch can never send real messages.
           ref: main
+
+      # GitHub switches scheduled workflows off after 60 days without repository
+      # activity. Re-enabling this one on each scheduled run restarts that clock.
+      - name: Keep the schedule switched on
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/reminders.yml/enable"
 
       - uses: actions/setup-node@v4
         with:

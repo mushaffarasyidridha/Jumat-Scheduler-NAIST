@@ -293,7 +293,7 @@
     {
       "audience": "Admin",
       "name": "Announcement for the groups",
-      "what": "Generate and copy the weekly announcement to post in the WhatsApp and Facebook groups.",
+      "what": "Generate the weekly announcement, then Share to WhatsApp (you pick the group) or copy it for Facebook. The admin's day-before and 1st-of-month reminders carry a link that opens WhatsApp with the announcement or month schedule filled in.",
       "status": "live"
     },
     {

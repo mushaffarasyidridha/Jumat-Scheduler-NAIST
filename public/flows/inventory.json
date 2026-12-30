@@ -413,6 +413,17 @@
       "note": "The stop-these-reminders link at the bottom of every email."
     },
     {
+      "route": "/api/share",
+      "file": "functions/api/share.js",
+      "methods": [
+        {
+          "method": "GET",
+          "access": "public"
+        }
+      ],
+      "note": "The Send it on WhatsApp link in the admin's reminders: opens WhatsApp with the announcement or month schedule filled in."
+    },
+    {
       "route": "/api/toa-rooms",
       "file": "functions/api/toa-rooms.js",
       "methods": [

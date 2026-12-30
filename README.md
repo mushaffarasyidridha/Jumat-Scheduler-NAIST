@@ -418,7 +418,7 @@ bot, and creating the bot needs a LINE Official Account, which asks for a phone 
   The job checks what is left before sending and reports it if the quota runs out. Replies to people are free.
 - **Gmail:** about 500 emails a day for a personal account — far more than this needs.
 - **GitHub switches scheduled workflows off after 60 days without repository activity** in a public repo, and
-  does it silently. The planner turns red if the job hasn't run for 2 days; fix it under *Actions → Send
+  does it silently. Each scheduled run now restarts that clock; if it is ever off anyway, the planner turns red if the job hasn't run for 2 days; fix it under *Actions → Send
   Jumat reminders* (re-enable the workflow).
 - **Default branch:** GitHub runs scheduled workflows from the repository's default branch. Set it to `main`
   (*Settings → Branches*). The job always runs the code on `main` regardless.

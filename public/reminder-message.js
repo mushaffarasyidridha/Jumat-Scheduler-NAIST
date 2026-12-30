@@ -199,6 +199,12 @@
     return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
   }
 
+  // Without a number, WhatsApp asks which chat to send to (a group, a community
+  // announcement...). The person still presses send.
+  function whatsappShareLink(text) {
+    return `https://wa.me/?text=${encodeURIComponent(text)}`;
+  }
+
   return {
     PRAYER_TIME,
     ROLE_SLOTS,
@@ -219,5 +225,6 @@
     wantsKhutbahChecklist,
     khutbahChecklistLines,
     whatsappLink,
+    whatsappShareLink,
   };
 });
